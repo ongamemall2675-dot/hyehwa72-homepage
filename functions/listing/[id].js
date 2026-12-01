@@ -3,7 +3,7 @@
 const API = 'https://admin.hyehwa72.org/sync/pub';
 const SITE = 'https://hyehwa72.org';
 const OFFICE = {
-  name: '대학로 혜화72 공인중개사사무소', tel: '02-764-0720', addr: '서울특별시 종로구 창경궁로 266, 1층',
+  name: '대학로 혜화72 공인중개사사무소', tel: '02-766-0720', addr: '서울특별시 종로구 창경궁로 266, 1층',
   near: '혜화역 4번 출구 도보 2~3분, 우리은행 옆', reg: '11110-2021-00036', ceo: '김훈',
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -89,7 +89,7 @@ h2{font-size:21px;margin:30px 0 10px;border-left:4px solid #9E3D2A;padding-left:
 .ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.ph img{width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover}
 .rel{padding-left:20px}.rel li{margin:6px 0}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}.by{font-size:14px;color:#7A6A5E;margin-top:26px}.box{background:#2A2320;color:#EADBC9;border-radius:14px;padding:20px 22px;margin:30px 0}.box b{color:#fff;font-size:18px}
 footer{font-size:13px;color:#7A6A5E;border-top:1px solid #E4D8C6;padding:18px 0 40px}</style></head><body>
-<header><div class="w"><a href="/" style="text-decoration:none;color:inherit"><b>대학로 혜화72</b></a><a class="call" href="tel:027640720">☎ ${OFFICE.tel}</a></div></header>
+<header><div class="w"><a href="/" style="text-decoration:none;color:inherit"><b>대학로 혜화72</b></a><a class="call" href="tel:027660720">☎ ${OFFICE.tel}</a></div></header>
 <main class="w">
 <nav style="font-size:13px"><a href="/">홈</a> › <a href="/#listings">추천 매물</a> › ${esc(I.where)}</nav>
 <h1>${esc(title.replace(' | 대학로 혜화72', ''))}</h1>
@@ -100,7 +100,7 @@ ${photos.length ? `<h2>사진</h2><div class="ph">${photos.map((s, i) => `<img s
 ${p.youtube_url || p.shorts_url ? `<h2>영상</h2><p><a href="${esc(p.youtube_url || p.shorts_url)}" rel="noopener" target="_blank">매물 영상 보기</a></p>` : ''}
 ${rel.length ? `<h2>이 매물과 비슷한 매물</h2><ul class="rel">${rel.map(x => { const J = info(x); return `<li><a href="/listing/${x.id}">${esc(J.where)} ${esc(J.kind)} ${esc(J.deal)}</a> · ${esc(J.price)}${x.floor ? ' · ' + esc(x.floor) : ''}${x.area_py ? ' · ' + esc(x.area_py) : ''}</li>`; }).join('')}</ul>` : ''}
 <h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>Q. ${esc(q)}</dt><dd>A. ${esc(a)}</dd>`).join('')}</dl>
-<div class="box"><b>이 매물, 직접 보고 싶으신가요?</b><br>혜화동 토박이 15년, ${OFFICE.name}가 현장 안내와 상담을 도와드립니다.<br><a class="call" href="tel:027640720" style="display:inline-block;margin-top:10px">☎ ${OFFICE.tel}</a> <a href="/#listings" style="color:#F6EADB;margin-left:10px">다른 매물 보기</a></div>
+<div class="box"><b>이 매물, 직접 보고 싶으신가요?</b><br>혜화동 토박이 15년, ${OFFICE.name}가 현장 안내와 상담을 도와드립니다.<br><a class="call" href="tel:027660720" style="display:inline-block;margin-top:10px">☎ ${OFFICE.tel}</a> <a href="/#listings" style="color:#F6EADB;margin-left:10px">다른 매물 보기</a></div>
 <p class="by">✍ 작성·확인: ${OFFICE.name} 대표 공인중개사 ${OFFICE.ceo} (혜화동 토박이, 혜화역 일대 15년 중개) · 정보 확인일 ${esc(checked)} · 계약 전 현재 거래 가능 여부를 꼭 확인하세요.</p>
 </main>
 <footer><div class="w">${OFFICE.name} · 대표 ${OFFICE.ceo} · 등록번호 ${OFFICE.reg} · ${OFFICE.addr} (${OFFICE.near}) · ☎ ${OFFICE.tel}</div></footer>
@@ -119,5 +119,5 @@ async function related(p) {
   } catch { return []; }
 }
 function notFound() {
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>거래가 끝났거나 비공개된 매물 | 대학로 혜화72</title></head><body style="font-family:sans-serif;padding:40px"><h1>거래가 끝났거나 비공개된 매물입니다</h1><p>비슷한 매물은 <a href="/#listings">추천 매물</a>에서 보시거나 02-764-0720으로 문의해 주세요.</p></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>거래가 끝났거나 비공개된 매물 | 대학로 혜화72</title></head><body style="font-family:sans-serif;padding:40px"><h1>거래가 끝났거나 비공개된 매물입니다</h1><p>비슷한 매물은 <a href="/#listings">추천 매물</a>에서 보시거나 02-766-0720으로 문의해 주세요.</p></body></html>`;
 }

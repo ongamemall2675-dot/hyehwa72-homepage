@@ -8,7 +8,7 @@ const ym = s => s ? `${s.slice(0, 4)}년 ${Number(s.slice(4))}월` : '';
 export async function onRequestGet({ request }) {
   let d;
   try { const r = await fetch(SRC, { cf: { cacheTtl: 1800 } }); d = await r.json(); if (d.error) throw new Error(d.error); }
-  catch (e) { return new Response('<!doctype html><meta charset="utf-8"><title>시세표 준비 중</title><p>시세표를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요. 문의 02-764-0720</p>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }); }
+  catch (e) { return new Response('<!doctype html><meta charset="utf-8"><title>시세표 준비 중</title><p>시세표를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요. 문의 02-766-0720</p>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }); }
   const day = (d.at || '').slice(0, 10);
   const ours = d.ours || [], real = (d.real || []).filter(r => !r.error && r.n);
   const pick = (cat, deal) => ours.find(o => o.cat === cat && o.deal === deal);
@@ -35,7 +35,7 @@ export async function onRequestGet({ request }) {
     ['이 시세표는 어떤 자료로 만들었나요?', `혜화72부동산(대학로혜화72공인중개사사무소)이 접수한 계약 가능 매물의 호가 중간값과, 국토교통부 실거래가 신고 자료(해제 거래 제외)의 중간값입니다. 매일 아침 자동으로 다시 계산합니다. 기준 ${day}.`],
   ].filter(x => x[1]);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Dataset', name: '대학로(혜화동·명륜동·동숭동·이화동·연건동) 부동산 시세표', description: '서울 종로구 대학로 일대(혜화동·명륜동·동숭동·이화동·연건동)의 상가·사무실·주택 시세표입니다. 혜화72부동산이 접수한 계약 가능 매물의 호가 중간값과 국토교통부 실거래가 신고 자료(해제 거래 제외)의 중간값을 매일 아침 다시 계산합니다.', url: 'https://hyehwa72.org/market', dateModified: day, temporalCoverage: from && to ? `${from.slice(0, 4)}-${from.slice(4)}/${to.slice(0, 4)}-${to.slice(4)}` : undefined, spatialCoverage: { '@type': 'Place', name: '서울 종로구 혜화동·명륜동·동숭동·이화동·연건동' }, creator: { '@type': 'Organization', name: '대학로혜화72공인중개사사무소', alternateName: '혜화72부동산', url: 'https://hyehwa72.org/', telephone: '+82-2-764-0720' }, isBasedOn: 'https://rt.molit.go.kr/', license: 'https://hyehwa72.org/terms' },
+    { '@context': 'https://schema.org', '@type': 'Dataset', name: '대학로(혜화동·명륜동·동숭동·이화동·연건동) 부동산 시세표', description: '서울 종로구 대학로 일대(혜화동·명륜동·동숭동·이화동·연건동)의 상가·사무실·주택 시세표입니다. 혜화72부동산이 접수한 계약 가능 매물의 호가 중간값과 국토교통부 실거래가 신고 자료(해제 거래 제외)의 중간값을 매일 아침 다시 계산합니다.', url: 'https://hyehwa72.org/market', dateModified: day, temporalCoverage: from && to ? `${from.slice(0, 4)}-${from.slice(4)}/${to.slice(0, 4)}-${to.slice(4)}` : undefined, spatialCoverage: { '@type': 'Place', name: '서울 종로구 혜화동·명륜동·동숭동·이화동·연건동' }, creator: { '@type': 'Organization', name: '대학로혜화72공인중개사사무소', alternateName: '혜화72부동산', url: 'https://hyehwa72.org/', telephone: '+82-2-766-0720' }, isBasedOn: 'https://rt.molit.go.kr/', license: 'https://hyehwa72.org/terms' },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
 
@@ -57,7 +57,7 @@ ${real.length ? `<h2>② 국토교통부 실거래 기준 (${ym(from)}~${ym(to)}
 <p><small>국토교통부 실거래가 신고 자료에서 위 5개 동만 골라 계산했습니다. 해제된 거래는 뺐습니다. 신고 후 공개까지 보통 한 달쯤 걸려 최근 달은 건수가 적습니다. 상가 임대 실거래는 국토부가 공개하지 않습니다.</small></p>
 <div class="wrap">${realT}</div><h2>③ 동별 실거래 중간값</h2><div class="wrap">${dongT}</div>` : ''}
 <h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<h3 style="font-size:1rem;margin:.8em 0 .2em">${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
-<p>정확한 시세와 조건은 매물마다 다릅니다. 상담 <a href="tel:02-764-0720">02-764-0720</a> · 서울 종로구 창경궁로 266 1층 (혜화역 4번 출구 도보 2~3분)</p>
+<p>정확한 시세와 조건은 매물마다 다릅니다. 상담 <a href="tel:02-766-0720">02-766-0720</a> · 서울 종로구 창경궁로 266 1층 (혜화역 4번 출구 도보 2~3분)</p>
 <p><small>출처: 국토교통부 실거래가 공개시스템(rt.molit.go.kr), 혜화72부동산 매물장부. 금액 단위 원.</small></p>
 </body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=1800' } });
