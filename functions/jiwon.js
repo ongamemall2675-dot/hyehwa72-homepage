@@ -26,7 +26,7 @@ function render(d) {
 <p>기준일 <strong>${esc(day)}</strong>. 복지로(한국사회보장정보원)·보조금24(행정안전부)·기업마당(중소벤처기업부) 공식 자료를 매일 아침 받아 종로구와 서울시 것만 모았습니다. 총 ${items.length}건. 금액·대상·기간은 각 이름을 눌러 원문에서 꼭 확인하세요.</p>`;
   if (fresh.length) h += `<h3>최근 30일 안에 새로 올라온 혜택 (${fresh.length}건)</h3><ul>${fresh.slice(0, 30).map(li).join('')}</ul>`;
   for (const [t, arr, open] of groups) if (arr.length) h += `<details${open ? ' open' : ''}><summary><strong>${esc(t)} — ${arr.length}건</strong></summary><ul>${arr.map(li).join('')}</ul></details>`;
-  h += `<p><small>자료: 공공데이터포털 «한국사회보장정보원_지자체복지서비스», «행정안전부_대한민국 공공서비스(혜택) 정보», 기업마당 지원사업정보 API. 혜화72는 신청을 대행하지 않습니다. 혜화·대학로 집·가게 상담은 02-764-0720.</small></p>\n`;
+  h += `<p><small>자료: 공공데이터포털 «한국사회보장정보원_지자체복지서비스», «행정안전부_대한민국 공공서비스(혜택) 정보», 기업마당 지원사업정보 API. 혜화72는 신청을 대행하지 않습니다. 혜화·대학로 집·가게 상담은 02-766-0720.</small></p>\n`;
   return h;
 }
 
