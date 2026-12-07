@@ -76,6 +76,8 @@ export async function onRequest({ params }) {
       { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '추천 매물', item: SITE + '/#listings' }, { '@type': 'ListItem', position: 3, name: title, item: url }] },
   ];
   const desc = esc(p.ad_desc || '').replace(/\n/g, '<br>');
+  // 12-07 대표: 네이버 «거리뷰»처럼 사진 첫 칸에 카카오 로드뷰 카드 (지번 공개 주택만 — admin /sync/pub 이 rv 를 줄 때만). 카카오맵 공식 링크라 키 필요 없음
+  const rvTile = p.rv?.lat ? `<a class="rv" href="https://map.kakao.com/link/roadview/${Number(p.rv.lat)},${Number(p.rv.lng)}" target="_blank" rel="noopener" title="카카오맵 로드뷰로 건물 앞 거리 보기"><span>📍</span><b>로드뷰로 거리 보기</b><small>카카오맵에서 건물 앞 길을 360° 둘러볼 수 있어요</small></a>` : '';
   const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-adsense-account" content="ca-pub-6231268240767660"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6231268240767660" crossorigin="anonymous"></script>
 <title>${esc(title)}</title><meta name="description" content="${esc(summary)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(summary)}"><meta property="og:url" content="${url}">${photos[0] ? `<meta property="og:image" content="${photos[0]}">` : ''}
@@ -86,7 +88,7 @@ header{background:#FFFBF4;border-bottom:1px solid #E4D8C6}header .w{display:flex
 .call{background:#9E3D2A;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600}h1{font-size:28px;line-height:1.4;margin:18px 0 10px}
 .sum{background:#FFFBF4;border:1px solid #E4D8C6;border-left:5px solid #9E3D2A;border-radius:12px;padding:16px 18px;font-size:17px}
 h2{font-size:21px;margin:30px 0 10px;border-left:4px solid #9E3D2A;padding-left:10px}table{width:100%;border-collapse:collapse;background:#FFFBF4}th,td{border:1px solid #E4D8C6;padding:9px 12px;text-align:left;vertical-align:top}th{width:28%;background:#F3E9DC;font-weight:600}
-.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.ph img{width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.ph img{width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover}.ph .rv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:4/3;border-radius:10px;background:#2A2320;color:#EADBC9;text-decoration:none;text-align:center;padding:10px}.ph .rv span{font-size:34px}.ph .rv b{color:#fff;font-size:18px}.ph .rv small{font-size:13px;opacity:.85}
 .rel{padding-left:20px}.rel li{margin:6px 0}.faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0}.by{font-size:14px;color:#7A6A5E;margin-top:26px}.box{background:#2A2320;color:#EADBC9;border-radius:14px;padding:20px 22px;margin:30px 0}.box b{color:#fff;font-size:18px}
 footer{font-size:13px;color:#7A6A5E;border-top:1px solid #E4D8C6;padding:18px 0 40px}</style></head><body>
 <header><div class="w"><a href="/" style="text-decoration:none;color:inherit"><b>대학로 혜화72</b></a><a class="call" href="tel:027660720">☎ ${OFFICE.tel}</a></div></header>
@@ -96,7 +98,7 @@ footer{font-size:13px;color:#7A6A5E;border-top:1px solid #E4D8C6;padding:18px 0 
 <p class="sum">${esc(summary)}</p>
 <h2>매물 한눈에 보기</h2><table>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
 ${desc ? `<h2>매물 설명</h2><p>${desc}</p>` : ''}
-${photos.length ? `<h2>사진</h2><div class="ph">${photos.map((s, i) => `<img src="${s}" alt="${esc(I.where + ' ' + I.kind + ' 사진 ' + (i + 1))}" loading="lazy">`).join('')}</div>` : `<h2>사진</h2><figure style="margin:0"><img src="/img/sample/${sampleKey(p)}.jpg" alt="견본 이미지" loading="lazy" onerror="this.closest('figure').remove()" style="width:100%;max-width:640px;border-radius:10px"><figcaption style="color:#c0392b;font-weight:700;font-size:.9rem;margin-top:6px">견본 이미지</figcaption></figure>`}
+${photos.length ? `<h2>사진</h2><div class="ph">${rvTile}${photos.map((s, i) => `<img src="${s}" alt="${esc(I.where + ' ' + I.kind + ' 사진 ' + (i + 1))}" loading="lazy">`).join('')}</div>` : `<h2>사진</h2>${rvTile ? `<div class="ph" style="margin-bottom:10px">${rvTile}</div>` : ''}<figure style="margin:0"><img src="/img/sample/${sampleKey(p)}.jpg" alt="견본 이미지" loading="lazy" onerror="this.closest('figure').remove()" style="width:100%;max-width:640px;border-radius:10px"><figcaption style="color:#c0392b;font-weight:700;font-size:.9rem;margin-top:6px">견본 이미지</figcaption></figure>`}
 ${p.youtube_url || p.shorts_url ? `<h2>영상</h2><p><a href="${esc(p.youtube_url || p.shorts_url)}" rel="noopener" target="_blank">매물 영상 보기</a></p>` : ''}
 ${rel.length ? `<h2>이 매물과 비슷한 매물</h2><ul class="rel">${rel.map(x => { const J = info(x); return `<li><a href="/listing/${x.id}">${esc(J.where)} ${esc(J.kind)} ${esc(J.deal)}</a> · ${esc(J.price)}${x.floor ? ' · ' + esc(x.floor) : ''}${x.area_py ? ' · ' + esc(x.area_py) : ''}</li>`; }).join('')}</ul>` : ''}
 <h2>자주 묻는 질문</h2><dl class="faq">${faq.map(([q, a]) => `<dt>Q. ${esc(q)}</dt><dd>A. ${esc(a)}</dd>`).join('')}</dl>
